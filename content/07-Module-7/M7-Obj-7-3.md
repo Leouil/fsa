@@ -9,7 +9,10 @@ tags:
   - Valuation
 aliases:
   - discounted-cash-flow
+  - dividend-discount-model
   - gordon-growth-ddm
+  - time-value-of-money
+  - present-value
   - ev-ebitda-multiple
   - wacc
 ---
@@ -20,14 +23,14 @@ aliases:
 
 **By the end of this note, you can:**
 - Position a valuation question inside the intrinsic/relative spectrum and state what each family of methods can and cannot answer
-- Apply the Gordon-growth dividend discount model, and explain why it returns **zero** for a firm that has never paid a dividend
-- Build a free-cash-flow-to-firm (FCFF) discounted cash flow: explicit forecast, WACC discounting, terminal value, and the bridge from enterprise value to a per-share number
+- Apply the Gordon-growth **Dividend Discount Model (DDM)**, and explain why it returns **zero** for a firm that has never paid a dividend
+- Build a **Free-Cash-Flow-to-Firm (FCFF) Discounted Cash Flow (DCF)**: explicit forecast, WACC discounting, terminal value, and the bridge from enterprise value to a per-share number
 - Explain why terminal value dominates a DCF, and read a WACC × terminal-growth sensitivity grid for the fragility it creates
 - Apply P/E and EV/EBITDA multiples, and show why EV/EBITDA is the capital-structure-neutral comparison while P/E is not
 - Value a real filing on both routes and state honestly what the gap between them means
 
 > [!tip] How to read this note
-> The methods first (§I–III), then two worked valuations with solutions collapsed (§IV), then Tesla valued on both routes with every assumption labeled (§V). In §IV and the Review Questions, **attempt each task before expanding a solution** — the answers are collapsed on purpose. The forecast these values rest on is in [[M7-Obj-7-1]]; its stress set is in [[M7-Obj-7-2]].
+> Start with §I.2 if the valuation vocabulary is new. The methods come first (§I–III), then two worked valuations with solutions collapsed (§IV), then Tesla valued on both routes with every assumption labeled (§V). In §IV and the Review Questions, **attempt each task before expanding a solution** — the answers are collapsed on purpose. The forecast these values rest on is in [[M7-Obj-7-1]]; its stress set is in [[M7-Obj-7-2]].
 
 ---
 
@@ -64,12 +67,37 @@ Valuation is the estimation of the **intrinsic value** of a business — the pre
 > 2. **What discount rate?** A valuation is a statement about risk as much as about cash flows — the same forecast at a different discount rate is a different valuation.
 > 3. **What happens after the explicit forecast?** For most companies, the terminal value is the majority of the answer (§II, Step 4).
 
-#### 2. The valuation methodology triad
+#### 2. The valuation starter kit: TVM, discounting, DCF, and DDM
+
+No prior valuation course is assumed here. Three ideas do almost all the work.
+
+> [!info] The time value of money, in one paragraph
+> A dollar received today is worth more than the same dollar received later: today's dollar can be invested, and a future dollar may never arrive. **Present value (PV)** is what a future cash flow is worth in today's money. **Discounting** converts a future amount into PV by dividing it by $(1 + r)^t$, where $r$ is the **discount rate** (the required return or opportunity cost of capital) and $t$ is the number of periods until the cash arrives:
+>
+> $$\text{PV} = \frac{\text{FV}_t}{(1 + r)^t}$$
+>
+> Example: \$110 received one year from now at a 10% required return is worth \$110 / 1.10 = **\$100 today**. The same \$110 two years out is worth \$110 / 1.21 = **\$90.91**. More time or a higher discount rate always means a lower PV — which is why risk and delay reduce value before any operating forecast is debated.
+
+A **DCF (discounted cash flow)** is any method that values an asset by converting its expected future cash flows to present value and adding them up. It is a *family*, not one formula. This note uses two DCF applications, and they differ only in which cash flow is discounted and which discount rate is used:
+
+| Application | Full name | Cash flow discounted | Discount rate | Value it returns |
+|---|---|---|---|---|
+| **DDM** | **Dividend Discount Model** | Dividends paid to common shareholders | Cost of equity, $K$ | Equity value / share price |
+| **FCFF DCF** | **Free-Cash-Flow-to-Firm Discounted Cash Flow** | Cash from operations available to **all** capital providers | WACC | Enterprise value, then equity value after the cash/debt bridge |
+
+The **Gordon growth model** in §II Step 1 is not a separate theory: it is the DDM closed-form solution when dividends grow at a constant rate forever. The FCFF model in §II Steps 2–5 is the same discounting logic applied to the whole firm rather than to dividends. **Multiples (§III) are different — they price by comparison to the market, not by discounting cash flows.** The P/E identity borrows the DDM's variables, but P/E itself remains a relative multiple.
+
+> [!tip] Read every valuation formula through this check
+> 1. **What is being discounted?** Dividends → DDM → equity. Firm cash flow → FCFF DCF → enterprise.
+> 2. **At what rate?** Required return on equity $K$ for dividends; WACC for firm cash flow.
+> 3. **How far out?** Explicit years plus a terminal period — and terminal value is still just the PV of a perpetuity.
+
+#### 3. The valuation methodology triad
 
 <div style="display:flex;flex-direction:column;align-items:center;gap:0.5rem;margin:1rem 0">
   <div style="border:2px solid var(--secondary);border-radius:8px;padding:0.5rem 1.4rem;font-weight:600">THE VALUATION TRIAD</div>
   <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:0.75rem;width:100%">
-    <div style="border:2px solid var(--secondary);border-radius:8px;padding:0.6rem 0.9rem;flex:1 1 180px;max-width:260px;text-align:left"><b>Discounted cash flow</b><br/><span style="font-size:0.85em">DDM · FCFF with WACC · terminal value</span></div>
+    <div style="border:2px solid var(--secondary);border-radius:8px;padding:0.6rem 0.9rem;flex:1 1 180px;max-width:260px;text-align:left"><b>Discounted cash flow (DCF)</b><br/><span style="font-size:0.85em">DDM (dividends) · FCFF/WACC · terminal value</span></div>
     <div style="font-size:1.1rem;color:var(--secondary);align-self:center">&rarr;</div>
     <div style="border:2px solid var(--secondary);border-radius:8px;padding:0.6rem 0.9rem;flex:1 1 180px;max-width:260px;text-align:left"><b>Relative multiples</b><br/><span style="font-size:0.85em">P/E · EV/EBITDA · capital-structure neutrality</span></div>
     <div style="font-size:1.1rem;color:var(--secondary);align-self:center">&rarr;</div>
@@ -303,7 +331,11 @@ The range across discount-rate and terminal-growth choices alone is **97,645 to 
 | Term | Definition |
 |------|------------|
 | **Intrinsic value** | Present value of the cash flows the business can be expected to generate for its capital providers |
-| **DDM (Gordon growth)** | \(P_0 = D_1/(K-g)\); applicable only where dividends are paid and sustainable |
+| **Time value of money (TVM)** | A dollar today is worth more than the same dollar later because it can be invested and because future receipt is uncertain; the reason cash flows must be discounted |
+| **Present value (PV)** | Today's value of a future cash flow after discounting: \(PV = FV_t/(1+r)^t\) |
+| **Discount rate / discounting** | The required return used to convert future cash into present value; higher rates or longer delays reduce PV |
+| **DCF (Discounted Cash Flow)** | A valuation family that sums the present values of expected future cash flows; DDM and FCFF are its two applications here |
+| **DDM (Dividend Discount Model; Gordon growth)** | \(P_0 = D_1/(K-g)\); a DCF of dividends to equity, applicable only where dividends are paid and sustainable |
 | **FCFF** | EBIT(1 − t) + D&A − CapEx − ΔWC; cash available to all capital providers |
 | **FCFE** | Cash available to equity after debt service; values the equity claim directly |
 | **WACC** | Weighted average cost of capital; equity at market-value weights plus after-tax debt cost |
@@ -357,10 +389,11 @@ The range across discount-rate and terminal-growth choices alone is **97,645 to 
 ### Practice Activity
 
 > [!tip] Warm-up path
-> New to the material? Do tasks 1–3 with §II's formulas in front of you; tasks 4–5 belong after the Module 7 quiz.
+> New to valuation? Start with task 0 and §I.2; then do tasks 1–3 with §II's formulas in front of you. Tasks 4–5 belong after the Module 7 quiz.
 
 You are the analyst valuing Tesla for an internal capital-allocation review, using the FY2025 10-K and the FY2026 base case from [[M7-Obj-7-1]]:
 
+0. **Name the three ideas.** In three sentences: why is \$110 next year worth less than \$110 today, what does DCF stand for, and which cash flow and discount rate do DDM and FCFF DCF use? (Answers are in §I.2.)
 1. **Build the FCFF bridge.** From the FY2026 base case, compute FY2026 FCFF (EBIT × (1 − t) + D&A − CapEx − ΔWC) and state which term does the most damage to free cash flow — and why. (Compare with FY2025 actual CFO of \$14,747M and CapEx of \$8,527M.)
 2. **Value it on multiples.** Recompute market capitalisation, enterprise value, EV/EBITDA, and P/E on both reported and core EPS. Then compute the implied enterprise value if the market applied the *Aegis* peer context of an 8.0× EV/EBITDA multiple, and state in two sentences what that comparison tells you about borrowing multiples from a different industry.
 3. **Do the bridge correctly.** Compute enterprise value from the §V illustrative DCF, then add cash and investments and subtract debt, and divide by **both** share counts (3,751M outstanding and 3,528M diluted weighted average). State which basis you would use for a takeover offer and why the difference matters.
@@ -388,3 +421,5 @@ You are the analyst valuing Tesla for an internal capital-allocation review, usi
 > - Aegis Technologies and Solon/Vesta worked cases compiled from the course reference: Fridson & Alvarez, *Financial Statement Analysis: A Practitioner's Guide* (3rd Ed), Part IV (Ch. 12 & 14, "Forecasts and Security Analysis"); the LBO illustration (1.5× coverage floor, 13% borrowing rate, 10% sponsor equity) is from the same source and is presented without case data
 > - All WACC, terminal-growth, and operating assumptions in §V are instructor-set for teaching; the §V illustration is not a valuation opinion or price target
 > - Cross-referenced Tesla figures validated in [[M5-Obj-5-2]], [[M5-Obj-5-3]], and [[M6-Obj-6-1]]
+
+%% AI Edit: Added a beginner valuation primer (TVM/PV, discounting, DCF, DDM), expanded first-use acronyms and Key Terms, added a warm-up check, and renumbered the §I triad heading. - 2026-12-03 %%
