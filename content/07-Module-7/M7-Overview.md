@@ -79,6 +79,7 @@ aliases:
 - The Module 5 earnings-quality vocabulary ([[M5-Obj-5-2]], [[M5-Obj-5-3]]) — normalized earnings and the core stack, which any multiple must be applied to
 - The Module 6 risk vocabulary ([[M6-Obj-6-1]], [[M6-Obj-6-2]]) — operating leverage, the equity cushion, covenant tripwires, and the serial-restructurer test
 - Balance-sheet mechanics ([[M2-Obj-2-1]], [[M2-Obj-2-3]]) — debt schedules, leases, and the working-capital lines that the forecast must roll forward
+- No prior valuation course is assumed: [[M7-Obj-7-3]] §I.2 defines TVM, present value, discounting, DCF, and DDM before the formulas
 - Note: the discount rate and terminal assumptions used in this module are **instructor-set**; no financial statement contains them
 
 ---
@@ -106,3 +107,5 @@ aliases:
 - [[M2-Obj-2-1]] — the classified balance sheet; the debt and lease lines the forecast rolls forward
 - [[Course-Overview]] — full program map
 - Next: [[M8-Overview]] — professional financial analysis reporting
+
+%% AI Edit: Added a no-prior-valuation prerequisite line pointing students to the M7-Obj-7-3 valuation primer. - 2026-12-03 %%
